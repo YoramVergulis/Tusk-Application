@@ -1,0 +1,240 @@
+/* ============================================================================
+   TaskItem Component Styles
+   ============================================================================ */
+
+/* Task item container */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.task-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Task checkbox */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+  border-radius: 4px;
+}
+
+.task-checkbox:hover {
+  filter: brightness(0.9);
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--text-color);
+  word-break: break-word;
+}
+
+/* When task is completed - strikethrough effect */
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--gray-600);
+}
+
+/* Task actions container */
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Edit button */
+.task-edit-btn {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-edit-btn:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+}
+
+.task-edit-btn:active {
+  transform: scale(0.95);
+}
+
+/* Delete button */
+.task-delete-btn {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-delete-btn:hover {
+  background-color: var(--danger-hover);
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.task-delete-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================================
+   EDIT MODE STYLES
+   ============================================================================ */
+
+/* When in edit mode */
+.task-item.editing {
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--gray-100);
+  border: 2px solid var(--primary-color);
+}
+
+/* Edit input field */
+.task-edit-input {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-color);
+  transition: all 0.2s ease;
+}
+
+.task-edit-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
+/* Edit actions container */
+.task-edit-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Save button */
+.task-save-btn {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--success-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-save-btn:hover {
+  background-color: #059669;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.task-save-btn:active {
+  transform: scale(0.95);
+}
+
+/* Cancel button */
+.task-cancel-btn {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--gray-300);
+  color: var(--gray-800);
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-cancel-btn:hover {
+  background-color: var(--gray-400);
+}
+
+.task-cancel-btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .task-item {
+    gap: 0.75rem;
+    padding: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .task-actions {
+    gap: 0.4rem;
+    order: 3;
+    width: 100%;
+  }
+
+  .task-edit-btn,
+  .task-delete-btn {
+    flex: 1;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .task-item.editing {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .task-edit-input {
+    order: 2;
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .task-edit-actions {
+    order: 3;
+    width: 100%;
+  }
+
+  .task-save-btn,
+  .task-cancel-btn {
+    flex: 1;
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-item {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .task-text {
+    font-size: 0.95rem;
+  }
+
+  .task-edit-btn,
+  .task-delete-btn {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}

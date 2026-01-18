@@ -1,0 +1,130 @@
+/* ============================================================================
+   TaskFilters Component Styles
+   ============================================================================ */
+
+.task-filters-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--gray-100);
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Filter buttons section */
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  background-color: white;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* Active filter button - highlighted */
+.filter-btn.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+}
+
+/* Task counter */
+.task-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.active-count {
+  font-weight: 600;
+  color: var(--gray-800);
+  padding: 0.5rem 0.75rem;
+  background-color: white;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+/* Clear Completed button */
+.clear-completed-btn {
+  padding: 0.5rem 1rem;
+  background-color: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-completed-btn:hover {
+  background-color: var(--danger-hover);
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.clear-completed-btn:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .task-filters-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-buttons {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1;
+  }
+
+  .task-counter {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .clear-completed-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-filters-container {
+    padding: 0.75rem;
+  }
+
+  .filter-buttons {
+    gap: 0.25rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .active-count {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
