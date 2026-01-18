@@ -20,15 +20,20 @@
  * - Inline editing with Save/Cancel buttons
  * - Delete button with confirmation
  * - Visual feedback for completed tasks
+ * - Confetti animation when task is marked complete 🎉
  */
 
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { triggerConfetti } from "../utils/confetti";
 import "./TaskItem.css";
 
 export default function TaskItem({ task, onToggle, onDelete, onEdit }) {
   // State for edit mode
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(task.text);
+  
+  // Ref to checkbox for confetti positioning
+  const checkboxRef = useRef(null);
 
   /**
    * Handles saving edited task
@@ -84,15 +89,28 @@ export default function TaskItem({ task, onToggle, onDelete, onEdit }) {
     }
   };
 
+  /**
+   * Handles checkbox toggle with confetti animation
+   * Triggers confetti when task is marked as complete
+   */
+  const handleToggle = () => {
+    // Trigger confetti only when marking task as complete (not when unchecking)
+    if (!task.completed && checkboxRef.current) {
+      triggerConfetti(checkboxRef.current);
+    }
+    onToggle(task.id);
+  };
+
   // ========== RENDER VIEW MODE ==========
   if (!isEditing) {
     return (
       <li className={`task-item ${task.completed ? "completed" : ""}`}>
         {/* Checkbox to toggle completion */}
         <input
+          ref={checkboxRef}
           type="checkbox"
           checked={task.completed}
-          onChange={() => onToggle(task.id)}
+          onChange={handleToggle}
           className="task-checkbox"
         />
 
