@@ -15,7 +15,7 @@
  * - Passes all callbacks to child TaskItem components
  */
 
-import TaskItem from "./TaskItem";
+import TaskItem from "../Display/TaskItem";
 import "./TaskList.css";
 
 export default function TaskList({

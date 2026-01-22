@@ -19,9 +19,9 @@
  */
 
 import { useState, useEffect } from "react";
-import TaskInput from "./components/TaskInput";
-import TaskFilters from "./components/TaskFilters";
-import TaskList from "./components/TaskList";
+import TaskInput from "./components/Input/TaskInput";
+import TaskFilters from "./components/Filters/TaskFilters";
+import TaskList from "./components/Lists/TaskList";
 import {
   addTask,
   toggleTask,

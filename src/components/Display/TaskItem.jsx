@@ -24,7 +24,7 @@
  */
 
 import { useState, useRef } from "react";
-import { triggerConfetti } from "../utils/confetti";
+import { triggerConfetti } from "../../utils/confetti";
 import "./TaskItem.css";
 
 export default function TaskItem({ task, onToggle, onDelete, onEdit }) {
@@ -98,78 +98,57 @@ export default function TaskItem({ task, onToggle, onDelete, onEdit }) {
     if (!task.completed && checkboxRef.current) {
       triggerConfetti(checkboxRef.current);
     }
+
+    // Call parent function to update task
     onToggle(task.id);
   };
 
-  // ========== RENDER VIEW MODE ==========
-  if (!isEditing) {
+  // ========== EDITING MODE ==========
+  // Show edit input if in edit mode
+  if (isEditing) {
     return (
-      <li className={`task-item ${task.completed ? "completed" : ""}`}>
-        {/* Checkbox to toggle completion */}
+      <li className="task-item editing">
         <input
-          ref={checkboxRef}
-          type="checkbox"
-          checked={task.completed}
-          onChange={handleToggle}
-          className="task-checkbox"
+          type="text"
+          value={editText}
+          onChange={(e) => setEditText(e.target.value)}
+          onKeyPress={handleKeyPress}
+          autoFocus
+          className="task-edit-input"
         />
 
-        {/* Task text - shows with strikethrough if completed */}
-        <span className="task-text">{task.text}</span>
+        <button onClick={handleSaveEdit} className="task-save-btn">
+          Save
+        </button>
 
-        {/* Action buttons */}
-        <div className="task-actions">
-          {/* Edit button */}
-          <button
-            className="task-edit-btn"
-            onClick={() => setIsEditing(true)}
-            title="Edit task"
-          >
-            Edit
-          </button>
-
-          {/* Delete button */}
-          <button
-            className="task-delete-btn"
-            onClick={handleDelete}
-            title="Delete task"
-          >
-            Delete
-          </button>
-        </div>
+        <button onClick={handleCancelEdit} className="task-cancel-btn">
+          Cancel
+        </button>
       </li>
     );
   }
 
-  // ========== RENDER EDIT MODE ==========
+  // ========== DISPLAY MODE ==========
+  // Show task with checkbox, text, and action buttons
   return (
-    <li className="task-item editing">
-      {/* Edit input field */}
+    <li className={`task-item ${task.completed ? "completed" : ""}`}>
       <input
-        type="text"
-        value={editText}
-        onChange={(e) => setEditText(e.target.value)}
-        onKeyPress={handleKeyPress}
-        className="task-edit-input"
-        autoFocus
+        ref={checkboxRef}
+        type="checkbox"
+        checked={task.completed}
+        onChange={handleToggle}
+        className="task-checkbox"
       />
 
-      {/* Save and Cancel buttons */}
-      <div className="task-edit-actions">
-        <button
-          className="task-save-btn"
-          onClick={handleSaveEdit}
-          title="Save changes"
-        >
-          Save
+      <span className="task-text">{task.text}</span>
+
+      <div className="task-actions">
+        <button onClick={() => setIsEditing(true)} className="task-edit-btn">
+          Edit
         </button>
 
-        <button
-          className="task-cancel-btn"
-          onClick={handleCancelEdit}
-          title="Cancel editing"
-        >
-          Cancel
+        <button onClick={handleDelete} className="task-delete-btn">
+          Delete
         </button>
       </div>
     </li>

@@ -15,7 +15,7 @@
  * - Optional: Clear Completed button
  */
 
-import { getActiveTasks, clearCompletedTasks } from "../utils/taskHelpers";
+import { getActiveTasks, clearCompletedTasks } from "../../utils/taskHelpers";
 import "./TaskFilters.css";
 
 export default function TaskFilters({
